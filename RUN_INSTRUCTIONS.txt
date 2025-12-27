@@ -1,0 +1,95 @@
+FEDERATED LEARNING SYSTEM - STEP BY STEP EXECUTION GUIDE
+========================================================
+
+PREREQUISITES:
+- All 10 clients will use SYNTHETIC DATA (no real dataset needed)
+- Server will send initial random model to all clients
+- Training will run for 10 rounds
+- Final models will be saved to models_output/ directory
+
+STEP 1: TERMINAL 1 - START THE SERVER
+====================================
+Open PowerShell Terminal 1 and run:
+
+    cd C:\Users\Lenovo\Desktop\Traffic_Prediction
+    python server.py
+
+Expected Output:
+    INFO:__main__:Creating initial model with random parameters...
+    INFO:__main__:Initial parameters created: 12 tensors
+    INFO:__main__:=========================================================
+    INFO:__main__:FEDERATED LEARNING SERVER INITIALIZED
+    INFO:__main__:Server Address: 0.0.0.0:8080
+    INFO:__main__:Training Rounds: 10
+    INFO:__main__:Min Clients: 10
+    INFO:__main__:Waiting for clients to connect...
+    INFO :      Flower ECE: gRPC server running (10 rounds), SSL is disabled
+
+✓ Server is now LISTENING for client connections on port 8080
+
+
+STEP 2: TERMINAL 2 - START THE 10 CLIENTS
+==========================================
+Open a NEW PowerShell Terminal 2 and run:
+
+    cd C:\Users\Lenovo\Desktop\Traffic_Prediction
+    python luncher_client.py --num-clients 10 --delay 1.0
+
+Expected Output:
+    Launching 10 federated learning clients...
+    Server address: 127.0.0.1:8080
+    [0] Client started with PID xxxxx
+    [1] Client started with PID xxxxx
+    ...
+    [9] Client started with PID xxxxx
+    All 10 clients launched successfully!
+
+✓ Clients are now connecting to server
+
+
+STEP 3: MONITOR TRAINING IN TERMINAL 1 (SERVER)
+================================================
+Watch the server terminal output. You should see:
+
+Round 1, 2, 3... up to Round 10
+
+Example output for each round:
+    [ROUND 1]
+    configure_fit: strategy sampled 10 clients (out of 10)
+    aggregate_fit: received 10 results
+    [ROUND 1] loss_aggregated=X.XXX
+
+✓ Training is progressing through all 10 rounds
+
+
+STEP 4: WAIT FOR COMPLETION
+============================
+Total time: ~5-10 minutes depending on your CPU
+- 10 clients × 1 local epoch each per round
+- 10 rounds total
+- Plus aggregation time
+
+Server will print final statistics at the end.
+
+
+STEP 5: VERIFY MODELS WERE SAVED
+=================================
+After training completes, run in either terminal:
+
+    ls models_output/
+
+You should see:
+    client_0_final_model.pth
+    client_1_final_model.pth
+    ...
+    client_9_final_model.pth
+
+✓ All 10 final models saved successfully
+
+
+SUMMARY
+=======
+Terminal 1:  python server.py
+Terminal 2:  python luncher_client.py --num-clients 10 --delay 1.0
+
+Wait for completion → Check models_output/ directory → Done!

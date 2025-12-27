@@ -1,0 +1,17 @@
+UPDATED RUN INSTRUCTIONS (use port 8081 to avoid TIME_WAIT collision)
+
+STEP 1: Terminal 1 - Start Server
+
+cd C:\Users\Lenovo\Desktop\Traffic_Prediction
+python server.py
+
+(Recommendation: If you want explicit port, server binds to 127.0.0.1:8081 by default now.)
+
+STEP 2: Terminal 2 - Start Clients
+
+cd C:\Users\Lenovo\Desktop\Traffic_Prediction
+python luncher_client.py --num-clients 10 --delay 1.0 --server-address 127.0.0.1:8081
+
+(Or simply: python luncher_client.py --num-clients 10 --delay 1.0 )
+
+STEP 3: Monitor server terminal for rounds. Check models_output/ after completion.
